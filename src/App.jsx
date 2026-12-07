@@ -7,7 +7,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         {/* Old /projects links land on the Work section of the home page. */}
-        <Route path="/projects" element={<Home scrollTo="work" />} />
+        <Route path="/projects" element={<Home scrollTo="projects" />} />
         <Route path="*" element={<Home />} />
       </Routes>
     </BrowserRouter>

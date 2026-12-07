@@ -1,10 +1,6 @@
 // All copy for the home page lives here. Edit text, links and numbers in this file.
 // Text inside [square brackets] is a placeholder to replace.
 
-import sclpImg from "../assets/comp2.png";
-import smpImg from "../assets/smp2.png";
-import appImg from "../assets/app.png";
-import mygitImg from "../assets/mgit2.png";
 import adobeLogo from "../assets/logos/adobe.png";
 import triaLogo from "../assets/logos/tria.png";
 
@@ -17,6 +13,21 @@ export const profile = {
   email: "sonkarmradul@gmail.com",
   github: "https://github.com/mradul-001",
   linkedin: "https://www.linkedin.com/in/mr4du1/",
+};
+
+// What the terminal in the hero prints, row by row: [label, value, optional grey note].
+// A row with an empty label continues the row above it.
+export const whoami = {
+  host: "mradul@iitb",
+  rows: [
+    ["name", "Mradul Sonkar"],
+    ["role", "Incoming SDE @ Paytm"],
+    ["study", "CSE ’27 · IIT Bombay"],
+    ["interned", "Adobe", "LLM crash triage agent"],
+    ["", "Tria", "internal dashboards & SQL APIs"],
+    ["built", "C Compiler · xv6 Kernel · myGit · NSS App · VoxElectra"],
+    ["stack", "React · Next.js · Flutter · Node.js · SQL · LLMs/MCP"],
+  ],
 };
 
 export const skills = [
@@ -40,6 +51,7 @@ export const skills = [
 export const experience = [
   {
     company: "Adobe",
+    label: "LLM agents", // small mono label above the heading
     url: "https://www.adobe.com",
     logo: adobeLogo,
     role: "Product Intern",
@@ -48,12 +60,12 @@ export const experience = [
     points: [
       "Built an LLM-driven agent that automates crash and ANR root-cause analysis for Adobe Express, cutting triage from 2–3 hours of manual New Relic and Splunk digging to under 10 minutes.",
       "Designed a multi-skill pipeline integrating 5 MCP servers, including New Relic and Splunk.",
-      "Separated context-fetching from reasoning in the pipeline, reducing the cost per analysis by about 98%.",
       "Framed an autonomous crash-reproduction pipeline that drives Android emulators with a perceive-and-act loop to verify root causes and give exact reproduction steps.",
     ],
   },
   {
     company: "Tria",
+    label: "Full-stack dashboards",
     url: "https://www.tria.so",
     logo: triaLogo,
     logoFill: true, // logo is already a full square tile
@@ -71,7 +83,7 @@ export const experience = [
 export const projects = [
   {
     title: "SCLP: A Compiler for a C-like Language",
-    image: sclpImg,
+    label: "Compilers",
     text: "Compiler for a simplified C, built with Lex and Yacc for IIT Bombay's CS320. Builds the symbol table and AST, then generates three-address code, RTL and MIPS assembly.",
     tags: ["Lex", "Yacc", "MIPS"],
     href: "https://www.cse.iitb.ac.in/~uday/sclp-web/",
@@ -79,7 +91,7 @@ export const projects = [
   },
   {
     title: "smPredictor: An Adaptive Stock Price Predictor",
-    image: smpImg,
+    label: "Machine learning",
     text: "An LSTM wrapped in a rolling regressor, so the model keeps learning from each new price. Reached an MAE of 11.96 (about 1% error) on live close prices across 10 NSE-listed stocks.",
     tags: ["PyTorch", "deep-river", "Streamlit"],
     href: "https://github.com/mradul-001/smPredictor",
@@ -87,15 +99,15 @@ export const projects = [
   },
   {
     title: "NSS App: A Volunteer Management Platform",
-    image: appImg,
+    label: "Mobile app",
     text: "App used by 450+ NSS IIT Bombay volunteers for registration, attendance, progress tracking and events, with role-based access for volunteers and admins. Built by a team of four.",
     tags: ["Flutter", "Express", "SQL"],
-    href: "https://github.com/nssiitb/nssapp",
-    linkLabel: "Code",
+    href: "https://play.google.com/store/apps/details?id=com.nssiitb.app",
+    linkLabel: "Play Store",
   },
   {
     title: "myGit: A Version Control System",
-    image: mygitImg,
+    label: "Systems",
     text: "Git's core rebuilt in Python: content-addressed storage with SHA-1, a staging index, commits linked to their parent, and branches.",
     tags: ["Python", "SHA-1", "CLI"],
     href: "https://github.com/mradul-001/myGit",

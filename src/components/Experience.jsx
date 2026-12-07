@@ -1,48 +1,37 @@
 import { experience } from "../data/content";
+import { Reveal } from "../hooks/useReveal";
 import Section from "./Section";
 
 function Experience() {
   return (
-    <Section id="experience" label="Featured" title="Experience">
-      <div className="space-y-4">
-        {experience.map((e) => (
-          <article key={e.company} className="rounded-xl border border-border bg-surface p-5 card-shadow sm:p-6">
-            <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between">
-              <div className="flex items-center gap-3">
-                {e.logo ? (
-                  <img
-                    src={e.logo}
-                    alt={`${e.company} logo`}
-                    className={`h-10 w-10 shrink-0 rounded-lg ${
-                      e.logoFill ? "ring-1 ring-border" : "border border-border bg-white p-2"
-                    }`}
-                  />
-                ) : (
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-surface text-base font-bold text-ink">
-                    {e.company[0]}
-                  </div>
-                )}
-                <div>
-                  <a href={e.url} target="_blank" rel="noreferrer" className="font-semibold text-ink hover:underline">
-                    {e.company}
-                  </a>
-                  <div className="text-sm text-muted">{e.role}</div>
-                </div>
-              </div>
-              <div className="pl-[3.25rem] text-sm text-muted sm:pl-0 sm:text-right">
-                <div>{e.when}</div>
-                <div>{e.where}</div>
-              </div>
+    <Section id="experience" title="Experience">
+      <div className="grid border-l border-t border-dashed border-ink/35 md:grid-cols-2">
+        {experience.map((e, i) => (
+          <Reveal
+            key={e.company}
+            delay={i * 100}
+            className="flex flex-col border-b border-r border-dashed border-ink/35 bg-[#f3f1eb] p-7 transition-colors hover:bg-card sm:p-9 pb-10 sm:pb-14"
+          >
+            <div className="flex items-center justify-between gap-4">
+              <p className="eyebrow text-accentdeep">{e.label}</p>
+              <p className="eyebrow text-faint">{e.when}</p>
             </div>
-            <ul className="mt-4 space-y-2 text-[15px] leading-relaxed text-muted">
+
+            <div className="mt-7 flex items-center gap-3.5">
+              <img src={e.logo} alt="" className="h-10 w-10 rounded-lg ring-1 ring-rule" />
+              <h3 className="display text-[28px] leading-none text-ink">{e.company}</h3>
+            </div>
+
+            <ul className="mt-6 space-y-3 text-[15.5px] leading-[1.65] text-muted">
               {e.points.map((p) => (
-                <li key={p} className="flex gap-2">
-                  <span className="select-none text-faint">•</span>
+                <li key={p} className="flex gap-3">
+                  <span className="mt-[10px] h-1 w-1 shrink-0 rounded-full bg-accentdeep" />
                   <span>{p}</span>
                 </li>
               ))}
             </ul>
-          </article>
+
+          </Reveal>
         ))}
       </div>
     </Section>

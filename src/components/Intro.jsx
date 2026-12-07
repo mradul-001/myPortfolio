@@ -1,8 +1,10 @@
-import { FileText, Github, Linkedin, Mail, Send } from "lucide-react";
+import { ArrowRight, FileText, Github, Linkedin, Mail } from "lucide-react";
 import resume from "../assets/resume.pdf";
-import { profile, skills } from "../data/content";
+import { profile } from "../data/content";
+import Whoami from "./Whoami";
 
 function Intro() {
+  const [first, ...rest] = profile.name.split(" ");
   const socials = [
     { label: "GitHub", href: profile.github, icon: <Github className="h-5 w-5" strokeWidth={1.6} /> },
     { label: "LinkedIn", href: profile.linkedin, icon: <Linkedin className="h-5 w-5" strokeWidth={1.6} /> },
@@ -10,49 +12,48 @@ function Intro() {
   ];
 
   return (
-    <section id="top" className="column pb-12 pt-32 sm:pt-40">
-      <h1 className="text-4xl font-bold leading-[1.15] tracking-tight text-ink sm:text-5xl">
-        {profile.name} — <span className="text-faint">{profile.role}</span>
-      </h1>
-      <p className="mt-4 text-lg text-muted">{profile.line}</p>
+    <section id="top" className="relative -mt-16 flex min-h-[100svh] flex-col pt-16 overflow-hidden bg-night text-snow">
+      <div className="dot-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_70%_40%,black,transparent_70%)]" />
 
-      <div className="mt-7 flex flex-wrap gap-3">
-        <a href={resume} target="_blank" rel="noreferrer" className="btn-light card-shadow">
-          <FileText className="h-4 w-4" />
-          Resume / CV
-        </a>
-        <a href="#contact" className="btn-dark">
-          <Send className="h-4 w-4" />
-          Get in touch
-        </a>
+      <div className="page relative grid flex-1 items-center gap-10 py-16 lg:grid-cols-[1fr_1.1fr]">
+        <div>
+          <h1 className="display text-[52px] leading-[1.02] sm:text-[68px]">
+            {first} {rest.join(" ")}
+            <br />
+            <span className="text-accent">{profile.role}</span>
+          </h1>
+          <p className="mt-6 max-w-md text-[17px] leading-relaxed text-mist">{profile.line}</p>
+
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <a href={resume} target="_blank" rel="noreferrer" className="btn-accent">
+              <FileText className="h-4 w-4" />
+              Resume
+            </a>
+            <a href="#contact" className="btn-ghost-dark">
+              Get in touch
+              <ArrowRight className="h-4 w-4" />
+            </a>
+          </div>
+
+          <div className="mt-7 flex gap-4">
+            {socials.map(({ label, href, icon }) => (
+              <a
+                key={label}
+                href={href}
+                target={href.startsWith("http") ? "_blank" : undefined}
+                rel="noreferrer"
+                aria-label={label}
+                className="text-mist/70 transition-colors hover:text-accent"
+              >
+                {icon}
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <Whoami />
       </div>
 
-      <div className="mt-6 flex gap-4">
-        {socials.map(({ label, href, icon }) => (
-          <a
-            key={label}
-            href={href}
-            target={href.startsWith("http") ? "_blank" : undefined}
-            rel="noreferrer"
-            aria-label={label}
-            className="text-faint transition-colors hover:text-ink"
-          >
-            {icon}
-          </a>
-        ))}
-      </div>
-
-      <ul className="mt-10 flex flex-wrap gap-2" aria-label="Skills">
-        {skills.map((s) => (
-          <li
-            key={s.name}
-            className="inline-flex items-center gap-1.5 rounded-md border border-dashed border-border bg-surfacealt px-2 py-1 text-sm font-medium text-ink"
-          >
-            <img src={s.icon} alt="" className={`h-4 w-4 ${s.invert ? "dark:invert" : ""} ${s.brighten ? "dark:brightness-[2.2]" : ""}`}/>
-            {s.name}
-          </li>
-        ))}
-      </ul>
     </section>
   );
 }
