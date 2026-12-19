@@ -16,9 +16,8 @@ export const profile = {
 // The three lines of the hero headline; the last one is shown in grey.
 export const headline = ["Building agents, apps", "and the backends", "behind them."];
 
-// Small facts under the headline, each with a quiet label.
+// Under the headline: the name stacked on its own, then facts with quiet labels.
 export const credits = [
-  ["Name", "Mradul Sonkar"],
   ["Role", "Software Engineer"],
   ["Studying", "CSE @ IIT Bombay"],
 ];

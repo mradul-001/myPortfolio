@@ -12,6 +12,9 @@ function Hero() {
         ))}
       </h1>
       <div className="credits">
+        <div className="who">
+          <span>{profile.name}</span>
+        </div>
         {credits.map(([label, value]) => (
           <div key={label}>
             <small>{label}</small>

@@ -41,6 +41,8 @@ img, svg { display: inline-block; }
 .credits div { display: grid; gap: 6px; }
 .credits small { font-size: 13px; color: var(--label); }
 .credits span { font-size: 19px; }
+.credits { align-items: last baseline; }
+.credits .who span { font-size: 23px; font-weight: 400; letter-spacing: -.015em; }
 @keyframes subin { to { opacity: 1; transform: none; } }
 
 /* Round blue button that leans toward the cursor */
