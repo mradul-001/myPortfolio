@@ -1,17 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 
-// Adds `is-in` once the element scrolls into view. Pair with the `.reveal` class.
-export function useReveal(options = {}) {
+// Becomes true once the element scrolls into view, and stays true.
+export function useReveal() {
   const ref = useRef(null);
   const [inView, setInView] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    // Show right away if there's no observer, or if it's already on screen
-    // (e.g. the browser restored the scroll position on reload).
-    const r = el.getBoundingClientRect();
-    if (typeof IntersectionObserver === "undefined" || (r.top < window.innerHeight && r.bottom > 0)) {
+    if (typeof IntersectionObserver === "undefined") {
       setInView(true);
       return;
     }
@@ -22,26 +19,22 @@ export function useReveal(options = {}) {
           io.disconnect();
         }
       },
-      { threshold: 0.15, rootMargin: "0px 0px -40px 0px", ...options }
+      { threshold: 0.15 }
     );
     io.observe(el);
     return () => io.disconnect();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return [ref, inView];
 }
 
-export function Reveal({ className = "", delay = 0, children, ...rest }) {
+// Fades and rises into place the first time it scrolls into view.
+export function Reveal({ as = "div", className = "", children, ...rest }) {
+  const Tag = as;
   const [ref, inView] = useReveal();
   return (
-    <div
-      ref={ref}
-      className={`reveal ${inView ? "is-in" : ""} ${className}`}
-      style={{ transitionDelay: `${delay}ms` }}
-      {...rest}
-    >
+    <Tag ref={ref} className={`rv ${inView ? "in" : ""} ${className}`} {...rest}>
       {children}
-    </div>
+    </Tag>
   );
 }
