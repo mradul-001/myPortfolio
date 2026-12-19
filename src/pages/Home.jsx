@@ -1,11 +1,10 @@
 import { useEffect } from "react";
-import Nav from "../components/Nav";
+import Header from "../components/Header";
+import Hero from "../components/Hero";
 import Intro from "../components/Intro";
 import Experience from "../components/Experience";
 import Projects from "../components/Projects";
-import Skills from "../components/Skills";
-import Achievements from "../components/Achievements";
-import Contact from "../components/Contact";
+import Footer from "../components/Footer";
 
 function Home({ scrollTo }) {
   useEffect(() => {
@@ -16,15 +15,15 @@ function Home({ scrollTo }) {
 
   return (
     <>
-      <Nav />
+      <Header />
       <main>
+        <Hero />
         <Intro />
         <Experience />
         <Projects />
-        <Skills />
-        <Achievements />
+        <div className="gap" aria-hidden="true" />
       </main>
-      <Contact />
+      <Footer />
     </>
   );
 }
